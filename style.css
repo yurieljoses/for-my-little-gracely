@@ -1,0 +1,256 @@
+/* ==========================================================================
+   1. RESET & ATURAN UTAMA (GLOBAL STYLES)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ffe5ec, #ffc2d1);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================================================
+   2. KONTROL AUDIO & BACKGROUND ANIMASI HATI
+   ========================================================================== */
+#music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #ff4d6d;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+#bg-heart-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Animasi partikel hati di background */
+.bg-heart {
+    position: absolute;
+    bottom: -50px;
+    left: var(--left);
+    font-size: var(--size);
+    opacity: 0.6;
+    animation: floatUp var(--speed) linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-105vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   3. KOTAK KONTEN UTAMA (CARD SURAT CINTA)
+   ========================================================================== */
+.content-container {
+    position: relative;
+    width: 90%;
+    max-width: 360px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 25px 20px;
+    box-shadow: 0 10px 25px rgba(255, 77, 109, 0.15);
+    text-align: center;
+    z-index: 10;
+    animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ==========================================================================
+   4. TAMPILAN FOTO FRAME & GIF CUTE
+   ========================================================================== */
+.card-header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.image-wrapper {
+    width: 170px;
+    height: 170px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(255, 77, 109, 0.2);
+    border: 4px solid #fff;
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease;
+}
+
+.image-wrapper:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.photo-frame {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gif-cute {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+
+/* ==========================================================================
+   5. ATURAN FONT ESTETIK (TYPOGRAPHY) & COCOK UTK LONG TEXT
+   ========================================================================== */
+.title-text {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: 2.4rem !important;
+    color: #ff4d6d;
+    margin-bottom: 8px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.closing-title {
+    font-size: 2.5rem !important;
+    color: #ff3355 !important;
+}
+
+.text-wrapper {
+    min-height: 140px; /* Diperbesar khusus biar muat long text tanpa bikin layout lompat */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    padding: 0 5px;
+}
+
+.romantic-text {
+    font-family: 'Quicksand', sans-serif !important;
+    font-weight: 500;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #4a4a4a;
+    text-align: center;
+}
+
+/* Efek kursor ngetik kelap-kelip */
+.type-effect::after {
+    content: '|';
+    animation: blink 0.8s infinite;
+    color: #ff4d6d;
+    margin-left: 2px;
+    font-weight: bold;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.love-signature {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: 1.6rem !important;
+    font-weight: bold;
+    color: #ff4d6d;
+    margin-top: 15px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   6. DESIGN TOMBOL ROMANTIS (BUTTON)
+   ========================================================================== */
+.card-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.next-btn {
+    font-family: 'Quicksand', sans-serif !important;
+    font-weight: 700;
+    font-size: 0.9rem;
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.next-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 8px rgba(255, 77, 109, 0.2);
+}
+
+/* ==========================================================================
+   7. ANIMASI LEDAKAN HATI (HEART BURST PARTICLES)
+   ========================================================================== */
+.heart-burst-particle {
+    position: absolute;
+    pointer-events: none;
+    font-size: var(--p-size);
+    z-index: 9999;
+    animation: burstOut 0.85s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes burstOut {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(var(--final-scale)) rotate(var(--rot));
+        opacity: 0;
+    }
+}

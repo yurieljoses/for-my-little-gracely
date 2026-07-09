@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Gracely Damerow 💖</title>
+    <!-- MENGHUBUNGKAN FONT ROMANTIS DARI GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- KOTAK AUDIO UTK BACKSOUND ROMANTIS -->
+    <audio id="backsound" loop>
+    <source src="https://drive.google.com/uc?export=download&id=1NHd45RWo_a_VztseRUVCmIPT8U4hlUA0" type="audio/wav">
+    </audio>
+
+    <!-- TOMBOL KONTROL MUSIK -->
+    <div id="music-control" onclick="toggleMusic()">🎵 Play Music</div>
+
+    <!-- UTK EFEK BACKGROUND HATI MELAYANG -->
+    <div id="bg-heart-container"></div>
+
+    <!-- HALAMAN 1: PEMBUKA (LANGSUNG FOTO DIA) -->
+    <div class="content-container" id="hal1" style="display: block;">
+        <div class="card-header">
+            <div class="image-wrapper">
+                <img src="foto_dia.jpg" class="photo-frame" alt="Foto Gracely Pertama">
+            </div>
+        </div>
+        <h1 class="title-text">Halo Gracely... ✨</h1>
+        <div class="text-wrapper">
+            <p class="romantic-text type-effect" data-text="Pertama-tama, aku mau minta maaf ya sayang kalau selama ini aku masih sering buat kamu kesel, kurang paham sama mau kamu, atau ada sikapku yang bikin kamu sedih. Kadang aku sadar aku gak sempurna, tapi malam ini, aku punya sesuatu yang spesial banget yang sengaja aku susun khusus dari lubuk hatiku yang terdalam buat kamu. Dibaca pelan-pelan yaa, dengerin lagunya, dan resapi setiap kalimatnya... 🚀💨"></p>
+        </div>
+        <div class="card-footer">
+            <button class="next-btn" onclick="startWeb(1, 2)">Klik di Sini 🌹</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN 2: FOTO GUA (YURIEL) -->
+    <div class="content-container" id="hal2" style="display: none;">
+        <div class="card-header">
+            <div class="image-wrapper">
+                <img src="foto_gua.jpg" class="photo-frame" alt="Foto Yuriel">
+            </div>
+        </div>
+        <h1 class="title-text">Ini Aku... 🙋‍♂️</h1>
+        <div class="text-wrapper">
+            <p class="romantic-text type-effect" data-text="Cuma cowok biasa yang beruntung banget karena bisa kenal, deket, dan dapet tempat se-spesial ini di dalam hari-hari kamu yang berharga. Terima kasih ya udah hadir di hidupku, udah mau menerima segala kurangku, dan tetep sabar ngadepin sifat aku yang kadang kekanak-kanakan. Gak ada hari yang membosankan sejak ada kamu di hidupku."></p>
+        </div>
+        <div class="card-footer">
+            <button class="next-btn" onclick="nextPage(2, 3)">Lanjut Keliling... 🗺️</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN 3: FOTO DIA 2 -->
+    <div class="content-container" id="hal3" style="display: none;">
+        <div class="card-header">
+            <div class="image-wrapper">
+                <img src="foto_dia2.jpg" class="photo-frame" alt="Foto Gracely 2">
+            </div>
+        </div>
+        <h1 class="title-text">Dan Ini Kamu... ✨</h1>
+        <div class="text-wrapper">
+            <p class="romantic-text type-effect" data-text="Seseorang yang selalu sukses bikin pikiran aku penuh dari pagi sampai malam. Kamu itu cantiknya luar biasa, gak cuma dari fisik tapi dari cara kamu perhatian ke aku. Kamu satu-satunya orang yang paling bisa bikin mood aku langsung berubah jadi bahagia banget, bahkan di hari paling berat sekalipun. Kamu itu definisi kebahagiaan buat aku."></p>
+        </div>
+        <div class="card-footer">
+            <button class="next-btn" onclick="nextPage(3, 4)">Lihat Lagi... 👀</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN 4: FOTO DIA 3 -->
+    <div class="content-container" id="hal4" style="display: none;">
+        <div class="card-header">
+            <div class="image-wrapper">
+                <img src="foto_dia3.jpg" class="photo-frame" alt="Foto Gracely 3">
+            </div>
+        </div>
+        <h1 class="title-text">Gak Pernah Bosen... 😍</h1>
+        <div class="text-wrapper">
+            <p class="romantic-text type-effect" data-text="Serius, aku gak pernah bosen buat merhatiin setiap detail tentang kamu. Setiap kali aku liat senyuman kamu, rasanya semua capek, stres, sama beban pikiran aku langsung ilang gitu aja ditiup angin. Kamu punya magis sendiri di mataku yang gak akan pernah dimiliki sama orang lain di dunia ini. Tetap senyum terus ya sayang."></p>
+        </div>
+        <div class="card-footer">
+            <button class="next-btn" onclick="nextPage(4, 5)">Masih Ada Lagi... 💖</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN 5: FOTO BERDUA 1 -->
+    <div class="content-container" id="hal5" style="display: none;">
+        <div class="card-header">
+            <div class="image-wrapper">
+                <img src="foto_berdua.jpg" class="photo-frame" alt="Momen Berdua 1">
+            </div>
+        </div>
+        <h1 class="title-text">Pas Kita Bareng... 👩‍❤️‍👨</h1>
+        <div class="text-wrapper">
+            <p class="romantic-text type-effect" data-text="Setiap momen yang kita laluin bareng itu berharga banget buat aku. Gak ada satu pun ingatan yang mau aku ubah sedikit pun. Kadang aku cuma pengen waktu bisa berjalan lebih lambat pas kita lagi deketan kayak gini, biar aku bisa lebih lama denger ketawa kamu dan ngerasain nyamannya ada di dekat kamu."></p>
+        </div>
+        <div class="card-footer">
+            <button class="next-btn" onclick="nextPage(5, 6)">Dikit Lagi... ❤️</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN 6: ALASAN BERTAHAN (FOTO BERDUA 2) -->
+    <div class="content-container" id="hal6" style="display: none;">
+        <div class="card-header">
+            <div class="image-wrapper">
+                <img src="foto_berdua2.jpg" class="photo-frame" alt="Momen Berdua 2">
+            </div>
+        </div>
+        <h1 class="title-text">Kenapa Harus Kamu? 💖</h1>
+        <div class="text-wrapper">
+            <p class="romantic-text type-effect" data-text="Because with you, I can be my truest self. Aku gak perlu pura-pura jadi orang lain kalau ada di dekat kamu. Rasa sayang aku ke kamu itu tulus banget dari dalam lubuk hati, dan makin hari rasanya makin kuat, bukan makin pudar. Aku gak bisa ngebayangin sepinya hari-hariku kalau gak ada kamu lagi yang nemenin. Maafin segala kekuranganku selama ini ya sayang, makasih udah bertahan."></p>
+        </div>
+        <div class="card-footer">
+            <button class="next-btn" onclick="nextPage(6, 7)">Sebentar lagi... 🌹</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN 7: PENUTUP -->
+    <div class="content-container" id="hal7" style="display: none;">
+        <div class="card-header">
+            <img src="https://media.tenor.com/y3_jC9tZlyMAAAAi/goma-love.gif" class="gif-cute" alt="Love Goma Bear">
+        </div>
+        <h1 class="title-text closing-title">I Love You, Gracely! 🧸💘</h1>
+        <div class="text-wrapper">
+            <p class="romantic-text type-effect" data-text="Terima kasih banyak ya sayang udah mau berjalan sejauh ini bareng aku, dengerin semua egoku, dan selalu ada buat aku. Sekali lagi maafin aku ya kalau sering bikin kamu kesel atau cemburu. Tolong tetep di samping aku terus ya, kita laluin hari-hari ke depan, senang maupun sedih, bareng-bareng. Stay with me, please? I love you more than words can express. 🥺❤️"></p>
+        </div>
+        <div class="love-signature">
+            With Love, Yuriel ✨
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
